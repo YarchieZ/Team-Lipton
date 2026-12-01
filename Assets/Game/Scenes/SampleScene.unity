@@ -6168,17 +6168,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 450268814}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1930813845}
+  m_Father: {fileID: 1423083928}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0000076293945, y: -295}
-  m_SizeDelta: {x: 336.1338, y: 91.2528}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: -0.00009880794, y: 108.0654}
+  m_SizeDelta: {x: 336.1338, y: 91.25281}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &450268816
 MonoBehaviour:
@@ -8067,7 +8067,7 @@ RectTransform:
   m_Father: {fileID: 875752809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -16923,6 +16923,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 450268815}
   - {fileID: 1930813845}
   - {fileID: 542726805}
   - {fileID: 465890869}
@@ -20217,7 +20218,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1568151893
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22691,7 +22692,7 @@ RectTransform:
   m_Father: {fileID: 1663748931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 2.7689056, y: -0.5000267}
   m_SizeDelta: {x: 44.6972, y: 1.1821}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -22767,8 +22768,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -0.000030518, y: 221.00002}
-  m_SizeDelta: {x: 555.6268, y: 442.5262}
+  m_AnchoredPosition: {x: 0.0007906, y: 240.5}
+  m_SizeDelta: {x: 571, y: 481}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1819910310
 MonoBehaviour:
@@ -24955,13 +24956,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1819910309}
-  - {fileID: 450268815}
   m_Father: {fileID: 1423083928}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: -0.000030518, y: 403}
-  m_SizeDelta: {x: 555.6268, y: 442.5262}
+  m_SizeDelta: {x: 571, y: 481}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1930813846
 MonoBehaviour:
@@ -25059,6 +25059,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MoneyClicker
   resourceManager: {fileID: 1644739514}
   incomePerClick: 10000
+  strength: 0.5
+  ease: 31
+  duration: 0.1
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 4.003009
+      outSlope: 4.003009
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.13755876
+      value: 0.5506489
+      inSlope: 1.9176247
+      outSlope: 1.9176247
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.65597874
+      value: 0.46367913
+      inSlope: 0.38401088
+      outSlope: 0.38401088
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.84285575
+      value: 0.6385551
+      inSlope: 1.6179323
+      outSlope: 1.6179323
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 2.3000834
+      outSlope: 2.3000834
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1942814548
 GameObject:
   m_ObjectHideFlags: 0
