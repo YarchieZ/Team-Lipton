@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 
@@ -8,72 +9,37 @@ public class ResourceUI
 {
     public ResourceType type;
     public string stringAmount;
-    public string stringLevel;
     public string stringForce;
     public TextMeshProUGUI textAmount;
-    public TextMeshProUGUI textLevel;
     public TextMeshProUGUI textForce;
 }
+
 public class UImanager : MonoBehaviour
 {
-    [SerializeField] private List<ResourceUI> units = new List<ResourceUI>();
+    [SerializeField] private List<ResourceUI> units;
+    [SerializeField] private TMP_Text money, strength;
+    [SerializeField] private TMP_Text production;
 
-    public void UpdateUIAmount(ResourceType selectedType, int value)
+    public static string Number(long value) => value.ToString("N0", CultureInfo.InvariantCulture);
+
+    public static void SetAvailable(UnityEngine.UI.Button button, TMP_Text label, bool available)
     {
-        foreach (ResourceUI item in units)
-        {
-            if (selectedType == item.type)
-            {
-                if (item.textAmount == null)
-                    return;
-                if (item.stringAmount != null)
-                {
-                    item.textAmount.text = $"{item.stringAmount}{value}";
-                }
-                else
-                {
-                    item.textAmount.text = value.ToString();
-                }
-            }
-        }
+        button.interactable = available;
+        label.color = available ? new Color32(255, 239, 209, 255) : new Color32(189, 163, 152, 255);
     }
-    public void UpdateUILevel(ResourceType selectedType, int value)
+
+    public void SetMoney(int amount) => money.text = Number(amount);
+
+    public void Refresh(ResourceManager resources)
     {
-        foreach (ResourceUI item in units)
+        foreach (var item in units)
         {
-            if (selectedType == item.type)
-            {
-                if (item.textLevel == null)
-                    return;
-                if (item.stringLevel != null)
-                {
-                    item.textLevel.text = $"{item.stringLevel}{value}";
-                }
-                else
-                {
-                    item.textLevel.text = value.ToString();
-                }
-            }
+            if (item.textAmount)
+                item.textAmount.text = item.stringAmount + Number(resources.GetResource(item.type));
+            if (item.textForce)
+                item.textForce.text = item.stringForce + Number(resources.GetForce(item.type));
         }
-    }
-    public void UpdateUIForce(ResourceType selectedType, int value)
-    {
-        foreach (ResourceUI item in units)
-        {
-            if (selectedType == item.type)
-            {
-                
-                if (item.textForce == null)
-                    return;
-                if (item.stringForce != null)
-                {
-                    item.textForce.text = $"{item.stringForce}{value}";
-                }
-                else
-                {
-                    item.textForce.text = value.ToString();
-                }
-            }
-        }
+        strength.text = Number(resources.ArmyStrength);
+        production.text = "+" + Number(resources.IncomePerSecond) + " / sec";
     }
 }
